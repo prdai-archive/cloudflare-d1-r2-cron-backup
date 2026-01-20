@@ -1,0 +1,22 @@
+{
+  "name": "cloudflare-d1-backup-cron-worker",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev src/index.ts",
+    "cf-typegen": "wrangler types",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "cloudflare": "^5.2.0",
+    "pino": "^10.2.1",
+    "wrangler": "^4.59.2"
+  }
+}

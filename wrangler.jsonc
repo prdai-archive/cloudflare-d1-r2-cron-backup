@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "triggers": {
+    "crons": ["*/3 * * * *", "0 15 1 * *", "59 23 LW * *"],
+  },
+  "compatibility_date": "2022-04-05",
+}
