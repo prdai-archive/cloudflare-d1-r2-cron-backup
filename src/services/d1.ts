@@ -10,12 +10,12 @@ export const exportD1 = async (
   client: Cloudflare,
   env: Env,
   d1Id: string,
-  current_bookmark: string | undefined = undefined,
+  current_bookmark: string | null = null,
 ): Promise<DatabaseExportResponse> => {
   return await client.d1.database.export(d1Id, {
     account_id: env.CLOUDFLARE_ACCOUNT_ID,
     output_format: "polling",
-    current_bookmark: current_bookmark,
+    current_bookmark: current_bookmark ?? undefined,
   });
 };
 
@@ -37,5 +37,16 @@ export const listD1s = async (
 > => {
   return await client.d1.database.list({
     account_id: env.CLOUDFLARE_ACCOUNT_ID,
+  });
+};
+
+export const createD1 = async (
+  client: Cloudflare,
+  env: Env,
+  d1Name: string,
+): Promise<D1> => {
+  return await client.d1.database.create({
+    account_id: env.CLOUDFLARE_ACCOUNT_ID,
+    name: d1Name,
   });
 };
