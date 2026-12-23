@@ -6,7 +6,6 @@ import type { DatabaseListResponse } from "cloudflare/resources/d1.mjs";
 import pino from "pino";
 import type { D1 } from "cloudflare/resources/d1/d1.mjs";
 const logger = pino.pino();
-const D1_ID = "<your-d1-database-id>";
 
 const getOrCreateBackupD1 = async (
   client: Cloudflare,
@@ -47,7 +46,12 @@ const getSignedUrlOfD1Content = async (
   let signedUrl = null;
 
   while (!gotSignedUrl) {
-    let exportResponse = await exportD1(client, env, D1_ID, polling_id);
+    let exportResponse = await exportD1(
+      client,
+      env,
+      env.CLOUDFLARE_D1_ID,
+      polling_id,
+    );
     polling_id = exportResponse.at_bookmark;
     logger.debug(exportResponse);
     if (!exportResponse.result) {
@@ -69,7 +73,7 @@ export default {
     });
     const d1SignedUrl = await getSignedUrlOfD1Content(client, env);
     logger.info(d1SignedUrl);
-    const d1Details = await getD1(client, env, D1_ID);
+    const d1Details = await getD1(client, env, env.CLOUDFLARE_D1_ID);
     logger.info(d1Details);
     const backUpD1 = await getOrCreateBackupD1(client, env, d1Details);
     console.log(backUpD1);

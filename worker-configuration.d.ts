@@ -5,6 +5,7 @@ declare namespace Cloudflare {
 	interface Env {
 		CLOUDFLARE_ACCOUNT_ID: string;
 		CLOUDFLARE_API_TOKEN: string;
+		CLOUDFLARE_D1_ID: string;
 	}
 }
 interface Env extends Cloudflare.Env {}
